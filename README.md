@@ -6,7 +6,7 @@ Nomad job definitions and volume configurations for the SMB/CIFS CSI driver.
 
 This repository provides ready-to-use Nomad job files for deploying the Kubernetes SIG Storage SMB CSI driver to HashiCorp Nomad, along with example volume configurations.
 
-**Recommended image:** `registry.k8s.io/sig-storage/smbplugin:v1.19.1`
+**Recommended image:** `registry.k8s.io/sig-storage/smbplugin:v1.20.4`
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ Expected output:
 ```
 ID                   = cifs
 Provider             = smb.csi.k8s.io
-Version              = v1.19.1
+Version              = v1.20.4
 Controllers Healthy  = 1
 Controllers Expected = 1
 Nodes Healthy        = 1
@@ -137,7 +137,7 @@ The job files use sensible defaults. To customize:
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `datacenters` | `["dc1"]` | Nomad datacenters to deploy to |
-| `image` | `registry.k8s.io/sig-storage/smbplugin:v1.19.1` | CSI driver image |
+| `image` | `registry.k8s.io/sig-storage/smbplugin:v1.20.4` | CSI driver image |
 | `--v=5` | 5 | Log verbosity (0-10) |
 | `plugin_id` | `cifs` | CSI plugin ID (referenced by volumes) |
 

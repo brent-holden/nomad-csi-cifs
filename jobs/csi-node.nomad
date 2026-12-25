@@ -10,11 +10,17 @@ job "cifs-csi-node" {
   type        = "system"
 
   group "nodes" {
+    restart {
+      attempts = 1
+      interval = "10s"
+      delay    = "10s"
+      mode     = "delay"
+    }
     task "plugin" {
       driver = "podman"
 
       config {
-        image = "registry.k8s.io/sig-storage/smbplugin:v1.19.1"
+        image = "registry.k8s.io/sig-storage/smbplugin:v1.20.4"
 
         args = [
           "--v=5",
