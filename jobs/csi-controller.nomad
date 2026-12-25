@@ -10,14 +10,28 @@ job "cifs-csi-controller" {
   datacenters = ["dc1"]
   type        = "service"
 
+  update {
+    progress_deadline = "87600h"
+  }
+
   group "controller" {
+    restart {
+      attempts = 0
+      mode     = "fail"
+    }
+
+    reschedule {
+      delay          = "10s"
+      delay_function = "constant"
+      unlimited      = true
+    }
     count = 1
 
     task "plugin" {
       driver = "podman"
 
       config {
-        image = "registry.k8s.io/sig-storage/smbplugin:v1.19.1"
+        image = "registry.k8s.io/sig-storage/smbplugin:v1.20.4"
 
         args = [
           "--v=5",
